@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Interactive Presentations</title>
+<meta name="description" content="An indexed catalog of coursework: interactive presentations across numerical methods, systems programming, databases, machine learning, and data engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E16; --surface:#141A28; --surface-2:#1B2334;
+  --line:#283145; --line-soft:#1C2434;
+  --text:#EAEEF7; --muted:#9AA4BC; --faint:#69748E;
+  --ring:#4D7FE0;
+  --radius:14px; --maxw:1180px;
+  --fd:'Space Grotesk',system-ui,sans-serif;
+  --fb:'IBM Plex Sans',system-ui,sans-serif;
+  --fm:'IBM Plex Mono',ui-monospace,monospace;
+}
+[data-theme="light"]{
+  --bg:#F6F7FB; --surface:#FFFFFF; --surface-2:#F1F3F9;
+  --line:#E3E7F0; --line-soft:#ECEFF6;
+  --text:#141A28; --muted:#5B647B; --faint:#929BB2;
+  --ring:#3C6FE0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:34px 34px;opacity:.18;
+  -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000,transparent 70%);
+  mask-image:radial-gradient(120% 78% at 50% 0%,#000,transparent 70%);pointer-events:none}
+.hero-inner{position:relative;padding:74px 0 56px}
+.eyebrow{font-family:var(--fm);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.name{font-family:var(--fd);font-weight:600;font-size:clamp(38px,7.5vw,68px);line-height:1.02;letter-spacing:-.022em;margin:16px 0 0}
+.role{font-size:clamp(15px,2.4vw,20px);color:var(--muted);margin:14px 0 0;font-weight:500}
+.role b{color:var(--text);font-weight:600}
+.blurb{max-width:60ch;color:var(--muted);margin:20px 0 0;font-size:16.5px}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.hlink{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;font-weight:500;transition:border-color .2s,transform .2s}
+.hlink:hover{border-color:var(--muted);transform:translateY(-1px)}
+.hlink svg{width:16px;height:16px}
+.spec{font-family:var(--fm);font-size:12.5px;color:var(--faint);margin:30px 0 0;letter-spacing:.03em;display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center}
+.spec b{color:var(--muted);font-weight:600}
+.spec .sep{opacity:.45}
+
+/* ---------- sticky controls ---------- */
+.controls{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--line)}
+.ctop{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{font-family:var(--fm);font-weight:600;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+.brand .slash{color:var(--ring);margin:0 1px}
+.brand .dim{color:var(--faint)}
+.spacer{flex:1}
+.search{position:relative;flex:0 1 280px;min-width:150px}
+.search input{width:100%;padding:9px 12px 9px 34px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--fb);font-size:14px;outline:none;transition:border-color .2s}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:var(--ring)}
+.search .si{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s,transform .2s;flex:none}
+.icon-btn:hover{border-color:var(--muted)}
+.icon-btn svg{width:17px;height:17px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-family:var(--fb);font-size:13.5px;font-weight:500;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--surface-2);color:var(--text);border-color:var(--muted)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));flex:none}
+.chip .ct{font-family:var(--fm);font-size:11.5px;color:var(--faint)}
+.chip[aria-pressed="true"] .ct{color:var(--muted)}
+
+/* two stacked filter rows (field + language) */
+.filters{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px}
+.frow2{display:flex;align-items:center;gap:11px}
+.flabel{flex:none;width:64px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.frow2 .chips{flex:1 1 auto;min-width:0;padding:2px 0}
+.chip--lang{font-family:var(--fm);font-size:12.5px;letter-spacing:.01em}
+.chip--lang .ct{font-size:11px}
+/* language tags on cards, distinguished from concept tags */
+.tag.lang{color:var(--text);font-weight:600;border-color:color-mix(in srgb,var(--c) 42%,var(--line));background:color-mix(in srgb,var(--c) 12%,var(--surface-2))}
+
+/* ---------- results ---------- */
+.results{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:26px 0 14px;flex-wrap:wrap}
+.results h2{font-family:var(--fd);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:0}
+.count{font-family:var(--fm);font-size:12.5px;color:var(--faint)}
+
+/* ---------- grid + cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:16px;padding:0 0 8px}
+.card{position:relative;display:flex;flex-direction:column;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,border-color .2s ease,background .2s ease}
+.card.in{opacity:1;transform:none}
+.card.is-hidden{display:none}
+.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:var(--surface-2);transform:translateY(-3px)}
+.card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.card-tab{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c);opacity:.9}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.course{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:600}
+[data-theme="light"] .course{color:var(--muted)}
+.arrow{font-size:15px;color:var(--faint);transition:transform .2s,color .2s;line-height:1}
+.card:hover .arrow{color:var(--text);transform:translate(2px,-2px)}
+.ctitle{font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.22;letter-spacing:-.01em;margin:11px 0 0;color:var(--text)}
+.cdesc{color:var(--muted);font-size:13.6px;line-height:1.5;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:9px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--faint);font-weight:500}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--fm);font-size:10.5px;letter-spacing:.02em;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+
+/* ---------- empty ---------- */
+.empty{display:none;text-align:center;padding:64px 20px;color:var(--muted)}
+.empty.show{display:block}
+.empty .big{font-family:var(--fd);font-size:22px;color:var(--text);margin:0 0 6px}
+.empty .reset{margin-top:18px;display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:var(--surface)}
+.empty .reset:hover{border-color:var(--muted)}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line-soft);margin-top:42px;padding:30px 0 54px;color:var(--faint);font-size:13.5px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.footer a:hover{color:var(--text)}
+.footer .fm{font-family:var(--fm);font-size:12px}
+
+/* ---------- noscript ---------- */
+.ns-wrap{max-width:760px;margin:0 auto;padding:48px 22px}
+.ns-wrap h1{font-family:var(--fd)}
+.ns-wrap h2{font-family:var(--fd);margin-top:28px;font-size:18px}
+.ns-wrap a{color:var(--ring)}
+.ns-wrap li{margin:5px 0}
+
+@media (max-width:560px){
+  .hero-inner{padding:54px 0 40px}
+  .ctop{flex-wrap:wrap}
+  .search{order:3;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{opacity:1;transform:none;transition:border-color .2s,background .2s}
+  .hlink:hover,.card:hover,.icon-btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="wrap hero-inner">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 class="name" id="hname"></h1>
+  <div class="role" id="role"></div>
+  <p class="blurb" id="blurb"></p>
+  <div class="hero-links" id="heroLinks"></div>
+  <div class="spec" id="spec"></div>
+</div></div>
+
+<div class="controls"><div class="wrap">
+  <div class="ctop">
+    <span class="brand" id="brand"></span>
+    <span class="spacer"></span>
+    <div class="search"><span class="si" id="searchIcon"></span><input id="search" type="search" placeholder="Search projects, courses, tags…" aria-label="Search projects"></div>
+    <button class="icon-btn" id="themeBtn" type="button"></button>
+  </div>
+  <div class="filters">
+    <div class="frow2"><span class="flabel">Field</span><div class="chips" id="chips" role="group" aria-label="Filter by field"></div></div>
+    <div class="frow2"><span class="flabel">Language</span><div class="chips" id="langChips" role="group" aria-label="Filter by language"></div></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <div class="results">
+    <h2 id="resultsTitle">All work</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">
+    <p class="big">No matches</p>
+    <p id="emptyMsg">Nothing matched that search.</p>
+    <span class="reset" id="reset" role="button" tabindex="0">Clear filters</span>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap frow">
+  <span>&copy; <span id="year"></span> <span id="footName"></span></span>
+  <span class="fm">Each tile opens the full deck on GitHub Pages</span>
+  <a id="footGh" target="_blank" rel="noopener noreferrer">github.com/<span id="footHandle"></span></a>
+</div></footer>
+
+<noscript>
+<div class="ns-wrap"><h1>Portfolio</h1><p>Enable JavaScript for the full experience. Direct links below.</p>
+<h2>Data Engineering</h2><ul>
+<li><a href="https://joliage.github.io/Repostat-Presentation/">Repostat — Repostat</a></li>
+<li><a href="https://joliage.github.io/Database-Design-Raw-Data-Processing-Strategy-Presentation/">Data Eng — Database Design &amp; Data Processing</a></li>
+<li><a href="https://joliage.github.io/End-to-End-Pipeline-Bot-Detection-Metadata-Stats-Presentation/">Data Eng — End-to-End Bot-Detection Pipeline</a></li>
+<li><a href="https://joliage.github.io/User-Authentication-APIs-Dashboard-Endpoints-Presentation/">Data Eng — Auth, APIs &amp; Dashboard Endpoints</a></li>
+<li><a href="https://joliage.github.io/Backend-API-Service-for-Repository-Statistics-Presentation/">Data Eng — Backend API Service</a></li>
+<li><a href="https://joliage.github.io/IP-Quality-Score-Bot-Detection-System-Presentation/">Data Eng — IP Quality-Score Bot Detection</a></li>
+</ul>
+<h2>Machine Learning</h2><ul>
+<li><a href="https://joliage.github.io/CSCI-541-Project-3-Supervised-Classification-on-German-Credit-Risk-version-2-Presentation/">CSCI 541 — Credit-Risk Classification (v2)</a></li>
+<li><a href="https://joliage.github.io/CSCI-541-Project-2-German-Credit-Risk-Prediction-Presentation/">CSCI 541 — German Credit-Risk Prediction</a></li>
+<li><a href="https://joliage.github.io/Neural-Networks-Project-1-Minnesota-Housing-Prices-Presentation/">Neural Nets — Minnesota Housing Prices</a></li>
+</ul>
+<h2>Software Engineering</h2><ul>
+<li><a href="https://joliage.github.io/CSCI-695-Assignment-Projects-Presentation/">CSCI 695 — Assignment Projects</a></li>
+<li><a href="https://joliage.github.io/CSCI-695-Project-Inventory-Management-System-Presentation/">CSCI 695 — Inventory Management System</a></li>
+<li><a href="https://joliage.github.io/Robotic-Process-Automation-and-Job-Department-Matcher-Software-in-Java-Presentation/">Java — RPA Job–Department Matcher</a></li>
+<li><a href="https://joliage.github.io/Homework-1-CSCI-530-Person-PersonList-the-Process-Data-Reflection-Presentation/">CSCI 530 — Person / PersonList Reflection</a></li>
+<li><a href="https://joliage.github.io/Project-3-Drawing-Program-Circle-Polygon-Move-CSCI-430-530-Presentation/">CSCI 430/530 — Drawing Program</a></li>
+<li><a href="https://joliage.github.io/Project-2-WarehouseFSM-Finite-State-Machine-Interface-Stage-1-Group-24-CSCI-430-530-Presentation/">CSCI 430/530 — WarehouseFSM Interface — Stage 1</a></li>
+<li><a href="https://joliage.github.io/Project-2-WarehouseFSM-Finite-State-Machine-Interface-Stage-2-CSCI-430-530-Presentation/">CSCI 430/530 — WarehouseFSM Interface — Stage 2</a></li>
+<li><a href="https://joliage.github.io/Project-1-Warehouse-Management-System-Stage-1-Group-24-CSCI-430-530-Presentation/">CSCI 430/530 — Warehouse Management — Stage 1</a></li>
+<li><a href="https://joliage.github.io/Project-1-Warehouse-Management-System-Stage-2-Group-24-CSCI-430-530-Presentation/">CSCI 430/530 — Warehouse Management — Stage 2</a></li>
+<li><a href="https://joliage.github.io/Project-1-Warehouse-Management-System-Final-Stage-Group-24-CSCI-430-530-Presentation/">CSCI 430/530 — Warehouse Management — Final Stage</a></li>
+</ul>
+<h2>Systems Programming</h2><ul>
+<li><a href="https://joliage.github.io/CSCI-312-Threads-Synchronization-C-Language-Homework-1-Presentation/">CSCI 312 — Threads &amp; Synchronization</a></li>
+<li><a href="https://joliage.github.io/CSCI-312-Bitwise-Operators-Preprocessor-Magic-C-Project-1-Presentation/">CSCI 312 — Bitwise Operators &amp; Preprocessor</a></li>
+<li><a href="https://joliage.github.io/CSCI-312-Pipes-Forks-the-Interface-Server-Dance-in-C-Project-2-Presentation/">CSCI 312 — Pipes, Forks &amp; IPC</a></li>
+<li><a href="https://joliage.github.io/CSCI-312-TCP-Sockets-and-Tic-Tac-Toe-Cplusplus-Project-3-Presentation/">CSCI 312 — TCP Sockets &amp; Tic-Tac-Toe</a></li>
+<li><a href="https://joliage.github.io/CSCI-312-Multiple-Alarms-with-Signal-Processing-Cpp-Project-4-Presentation/">CSCI 312 — Multiple Alarms &amp; Signals</a></li>
+<li><a href="https://joliage.github.io/CSCI-312-The-Dining-Philosophers-Problem-C-Project-5-Presentation/">CSCI 312 — The Dining Philosophers</a></li>
+<li><a href="https://joliage.github.io/CSCI-312-Base64-Encoding-RSA-Cryptography-Cplusplus-Presentation/">CSCI 312 — Base64 &amp; RSA Cryptography</a></li>
+<li><a href="https://joliage.github.io/Distributed-Hash-Tables-UTF-8-Encoding-Presentation/">Systems — Distributed Hash Tables &amp; UTF-8</a></li>
+</ul>
+<h2>Databases</h2><ul>
+<li><a href="https://joliage.github.io/CSCI-411-Project-1-A-Weather-Observation-Database-Presentation/">CSCI 411 — Weather Observation Database</a></li>
+<li><a href="https://joliage.github.io/CSCI-411-Student-Information-System-Database-Project-2-Presentation/">CSCI 411 — Student Information System</a></li>
+<li><a href="https://joliage.github.io/CSCI-411-External-Joins-A-Join-Engine-in-Cplusplus-Presentation/">CSCI 411 — External Joins: A Join Engine</a></li>
+<li><a href="https://joliage.github.io/Relational-Databases-Stored-Procedures-Live-SQL-Presentation/">SQL — Stored Procedures &amp; Live SQL</a></li>
+</ul>
+<h2>Algorithms &amp; Data Structures</h2><ul>
+<li><a href="https://joliage.github.io/CSCI-301-Fraction-Class-Cpp-Project-1-Presentation/">CSCI 301 — Fraction Class</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-E-Commerce-Cpp-Project-2-Presentation/">CSCI 301 — E-Commerce System</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-Kth-Smallest-Cpp-Project-3-Presentation/">CSCI 301 — Kth Smallest Element</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-Doubly-Linked-List-and-Spell-Checker-Cpp-Project-4-Presentation/">CSCI 301 — Doubly Linked List &amp; Spell Checker</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-infix-calculator-Cpp-Project-5-Presentation/">CSCI 301 — Infix Calculator</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-A-List-Of-Chores-Cpp-Project-6-Presentation/">CSCI 301 — A List of Chores</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-an-ADT-Front-List-Cpp-Project-7-Presentation/">CSCI 301 — ADT Front List</a></li>
+<li><a href="https://joliage.github.io/CSCI-301-Tree-Sort-and-other-sorting-algorithms-Cpp-Project-8-Presentation/">CSCI 301 — Tree Sort &amp; Sorting Algorithms</a></li>
+<li><a href="https://joliage.github.io/CSCI-310-Rock-Paper-Scissor-Java-Game-Presentation/">CSCI 310 — Rock-Paper-Scissors Game</a></li>
+<li><a href="https://joliage.github.io/CSCI-310-FIFO-vs-LRU-Cpp-Homework-5-Presentation/">CSCI 310 — FIFO vs LRU</a></li>
+</ul>
+<h2>Applied Computing</h2><ul>
+<li><a href="https://joliage.github.io/CSCI-414-SQL-Project-1-Presentation/">CSCI 414 — SQL Project</a></li>
+<li><a href="https://joliage.github.io/CSCI-414-JavaScript-Crypto-Currencies-Project-2-Presentation/">CSCI 414 — Cryptocurrencies App</a></li>
+<li><a href="https://joliage.github.io/CSCI-414-JavaScript-Game-Project-3-Presentation/">CSCI 414 — JavaScript Game</a></li>
+<li><a href="https://joliage.github.io/CSCI-414-Azure-Database-Project-4-Presentation/">CSCI 414 — Azure Cloud Database</a></li>
+<li><a href="https://joliage.github.io/CSCI-414-Android-Application-Development-Project-5-Presentation/">CSCI 414 — Android App Development</a></li>
+<li><a href="https://joliage.github.io/CSCI-414-Kali-Linux-Python-Project-6-Presentation/">CSCI 414 — Kali Linux &amp; Python</a></li>
+<li><a href="https://joliage.github.io/CSCI-414-Swift-Coding-Final-Project-Presentation/">CSCI 414 — Swift Final Project</a></li>
+</ul>
+<h2>Numerical Methods</h2><ul>
+<li><a href="https://joliage.github.io/MATH-452-Error-Convergence-Matlab-Homework-2-Presentation/">MATH 452 — Error &amp; Convergence</a></li>
+<li><a href="https://joliage.github.io/MATH-452-Finding-Root-Matlab-Homework-3-Presentation/">MATH 452 — Finding Roots</a></li>
+<li><a href="https://joliage.github.io/MATH-452-Fixed-Point-Iteration-Matlab-Homework-4-Presentation/">MATH 452 — Fixed-Point Iteration</a></li>
+<li><a href="https://joliage.github.io/MATH-452-Newton-s-Method-Its-Extensions-Matlab-Homework-5-Presentation/">MATH 452 — Newton&#x27;s Method &amp; Extensions</a></li>
+<li><a href="https://joliage.github.io/Math-452-Error-Analysis-Accelerating-Convergence-Matlab-Homework-6-Presentation/">MATH 452 — Accelerating Convergence</a></li>
+<li><a href="https://joliage.github.io/MATH-452-Cubic-Splines-Parametric-Curves-Matlab-Homework-9-Presentation/">MATH 452 — Cubic Splines &amp; Parametric Curves</a></li>
+<li><a href="https://joliage.github.io/MATH-452-Numerical-Methods-Matlab-Midterm-Presentation/">MATH 452 — Numerical Methods — Midterm</a></li>
+<li><a href="https://joliage.github.io/MATH-452-Interpolation-to-Integration-Matlab-Final-Exam-Presentation/">MATH 452 — Interpolation to Integration — Final</a></li>
+</ul>
+<h2>Other</h2><ul>
+<li><a href="https://joliage.github.io/Text-to-Speech-Software-in-Moore-Language-Presentation/">NLP — Text-to-Speech in Mooré</a></li>
+</ul>
+</div>
+</noscript>
+
+<script>
+/* ============================================================
+   EDIT YOUR INFO HERE — name, role, contact links, GitHub handle.
+   Leave a field as "" (empty) to hide that link.
+   ============================================================ */
+const CONFIG = {
+  name:        "Naomie Bambara",
+  role:        "Computer Science & Applied Mathematics",
+  affiliation: "St. Cloud State University",
+  handle:      "joliage",
+  github:      "https://github.com/joliage",
+  email:       "",   // e.g. "you@example.com"
+  linkedin:    ""    // e.g. "https://www.linkedin.com/in/yourname"
+};
+
+const COPY = {
+  eyebrow: "Interactive Presentation Portfolio",
+  blurb:   "An indexed catalog of coursework \u2014 57 interactive presentations spanning numerical methods, systems programming, databases, machine learning, and data engineering. Select any tile to open the full deck."
+};
+
+const CATS = {"data": {"label": "Data Engineering", "color": "#1FB89E"}, "ml": {"label": "Machine Learning", "color": "#E85C95"}, "se": {"label": "Software Engineering", "color": "#4D7FE0"}, "sys": {"label": "Systems Programming", "color": "#F26A47"}, "db": {"label": "Databases", "color": "#35B877"}, "algo": {"label": "Algorithms & Data Structures", "color": "#2BB3C7"}, "app": {"label": "Applied Computing", "color": "#8E6CF0"}, "num": {"label": "Numerical Methods", "color": "#D99A2B"}, "misc": {"label": "Other", "color": "#8A95AE"}};
+const CAT_ORDER = ["data", "ml", "se", "sys", "db", "algo", "app", "num", "misc"];
+const LANG_ORDER = ["C++", "Java", "Python", "SQL", "MATLAB", "C", "JavaScript", "Swift"];
+const PROJECTS = [{"cat": "data", "course": "Repostat", "title": "Repostat", "desc": "Overview and architecture of a GitHub repository-statistics platform.", "tags": ["System Design", "Overview"], "langs": ["Python", "JavaScript", "SQL"], "url": "https://joliage.github.io/Repostat-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "Database Design & Data Processing", "desc": "Schema design and a raw-data processing strategy for the statistics pipeline.", "tags": ["Databases", "ETL"], "langs": ["SQL", "Python"], "url": "https://joliage.github.io/Database-Design-Raw-Data-Processing-Strategy-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "End-to-End Bot-Detection Pipeline", "desc": "A full pipeline computing metadata statistics with bot-traffic detection.", "tags": ["Pipeline", "Analytics"], "langs": ["Python", "SQL"], "url": "https://joliage.github.io/End-to-End-Pipeline-Bot-Detection-Metadata-Stats-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "Auth, APIs & Dashboard Endpoints", "desc": "User authentication with API and dashboard endpoints serving the platform.", "tags": ["API", "Auth"], "langs": ["Python", "JavaScript"], "url": "https://joliage.github.io/User-Authentication-APIs-Dashboard-Endpoints-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "Backend API Service", "desc": "Backend service exposing repository statistics through a REST API.", "tags": ["Backend", "REST"], "langs": ["Python", "SQL"], "url": "https://joliage.github.io/Backend-API-Service-for-Repository-Statistics-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "IP Quality-Score Bot Detection", "desc": "Detecting automated traffic using IP quality-score signals.", "tags": ["Security", "Detection"], "langs": ["Python"], "url": "https://joliage.github.io/IP-Quality-Score-Bot-Detection-System-Presentation/"}, {"cat": "ml", "course": "CSCI 541", "title": "Credit-Risk Classification (v2)", "desc": "Supervised classification on the German Credit Risk dataset, second iteration.", "tags": ["Python", "Classification"], "langs": ["Python"], "url": "https://joliage.github.io/CSCI-541-Project-3-Supervised-Classification-on-German-Credit-Risk-version-2-Presentation/"}, {"cat": "ml", "course": "CSCI 541", "title": "German Credit-Risk Prediction", "desc": "Predicting loan-default risk with supervised learning models.", "tags": ["Python", "ML"], "langs": ["Python"], "url": "https://joliage.github.io/CSCI-541-Project-2-German-Credit-Risk-Prediction-Presentation/"}, {"cat": "ml", "course": "Neural Nets", "title": "Minnesota Housing Prices", "desc": "A neural-network regressor estimating Minnesota home prices.", "tags": ["Neural Nets", "Regression"], "langs": ["Python"], "url": "https://joliage.github.io/Neural-Networks-Project-1-Minnesota-Housing-Prices-Presentation/"}, {"cat": "se", "course": "CSCI 695", "title": "Assignment Projects", "desc": "A collection of graduate software-engineering assignment projects.", "tags": ["Software Eng"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-695-Assignment-Projects-Presentation/"}, {"cat": "se", "course": "CSCI 695", "title": "Inventory Management System", "desc": "Design and build of an inventory management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-695-Project-Inventory-Management-System-Presentation/"}, {"cat": "se", "course": "Java", "title": "RPA Job–Department Matcher", "desc": "Robotic process automation that matches jobs to departments, in Java.", "tags": ["Java", "Automation"], "langs": ["Java"], "url": "https://joliage.github.io/Robotic-Process-Automation-and-Job-Department-Matcher-Software-in-Java-Presentation/"}, {"cat": "se", "course": "CSCI 530", "title": "Person / PersonList Reflection", "desc": "Modeling Person and PersonList with a process-data reflection.", "tags": ["Java", "OOP"], "langs": ["Java"], "url": "https://joliage.github.io/Homework-1-CSCI-530-Person-PersonList-the-Process-Data-Reflection-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Drawing Program", "desc": "An interactive editor for circles and polygons with move operations.", "tags": ["OOP", "GUI"], "langs": ["Java"], "url": "https://joliage.github.io/Project-3-Drawing-Program-Circle-Polygon-Move-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "WarehouseFSM Interface — Stage 1", "desc": "A finite-state-machine interface for warehouse operations (stage 1).", "tags": ["FSM", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-2-WarehouseFSM-Finite-State-Machine-Interface-Stage-1-Group-24-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "WarehouseFSM Interface — Stage 2", "desc": "Refining the warehouse finite-state-machine interface (stage 2).", "tags": ["FSM", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-2-WarehouseFSM-Finite-State-Machine-Interface-Stage-2-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Warehouse Management — Stage 1", "desc": "Initial design of a warehouse management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-1-Warehouse-Management-System-Stage-1-Group-24-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Warehouse Management — Stage 2", "desc": "Second design stage of the warehouse management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-1-Warehouse-Management-System-Stage-2-Group-24-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Warehouse Management — Final Stage", "desc": "Final implementation of the warehouse management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-1-Warehouse-Management-System-Final-Stage-Group-24-CSCI-430-530-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Threads & Synchronization", "desc": "POSIX threads with synchronization primitives in C.", "tags": ["C", "Concurrency"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-Threads-Synchronization-C-Language-Homework-1-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Bitwise Operators & Preprocessor", "desc": "Low-level bit manipulation and C preprocessor techniques.", "tags": ["C", "Low-level"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-Bitwise-Operators-Preprocessor-Magic-C-Project-1-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Pipes, Forks & IPC", "desc": "Interprocess communication with pipes and forked client-server processes.", "tags": ["C", "IPC"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-Pipes-Forks-the-Interface-Server-Dance-in-C-Project-2-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "TCP Sockets & Tic-Tac-Toe", "desc": "Networked Tic-Tac-Toe played over TCP sockets in C++.", "tags": ["C++", "Networking"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-312-TCP-Sockets-and-Tic-Tac-Toe-Cplusplus-Project-3-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Multiple Alarms & Signals", "desc": "Managing multiple alarms through UNIX signal handling in C++.", "tags": ["C++", "Signals"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-312-Multiple-Alarms-with-Signal-Processing-Cpp-Project-4-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "The Dining Philosophers", "desc": "The classic concurrency problem solved with synchronization in C.", "tags": ["C", "Concurrency"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-The-Dining-Philosophers-Problem-C-Project-5-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Base64 & RSA Cryptography", "desc": "Base64 encoding and RSA public-key cryptography in C++.", "tags": ["C++", "Cryptography"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-312-Base64-Encoding-RSA-Cryptography-Cplusplus-Presentation/"}, {"cat": "sys", "course": "Systems", "title": "Distributed Hash Tables & UTF-8", "desc": "Distributed hash-table concepts alongside UTF-8 character encoding.", "tags": ["Networking", "Encoding"], "langs": [], "url": "https://joliage.github.io/Distributed-Hash-Tables-UTF-8-Encoding-Presentation/"}, {"cat": "db", "course": "CSCI 411", "title": "Weather Observation Database", "desc": "Modeling and querying a weather-observation dataset.", "tags": ["SQL", "Databases"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-411-Project-1-A-Weather-Observation-Database-Presentation/"}, {"cat": "db", "course": "CSCI 411", "title": "Student Information System", "desc": "A relational database for student records and enrollment.", "tags": ["SQL", "Databases"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-411-Student-Information-System-Database-Project-2-Presentation/"}, {"cat": "db", "course": "CSCI 411", "title": "External Joins: A Join Engine", "desc": "An external-memory join engine implemented in C++.", "tags": ["C++", "Databases"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-411-External-Joins-A-Join-Engine-in-Cplusplus-Presentation/"}, {"cat": "db", "course": "SQL", "title": "Stored Procedures & Live SQL", "desc": "Relational design with stored procedures and live SQL queries.", "tags": ["SQL", "Procedures"], "langs": ["SQL"], "url": "https://joliage.github.io/Relational-Databases-Stored-Procedures-Live-SQL-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Fraction Class", "desc": "A rational-number class with arithmetic and automatic reduction.", "tags": ["C++", "OOP"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Fraction-Class-Cpp-Project-1-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "E-Commerce System", "desc": "An object-oriented e-commerce model with cart and inventory.", "tags": ["C++", "OOP"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-E-Commerce-Cpp-Project-2-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Kth Smallest Element", "desc": "A selection algorithm for the kth-smallest element.", "tags": ["C++", "Algorithms"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Kth-Smallest-Cpp-Project-3-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Doubly Linked List & Spell Checker", "desc": "A doubly linked list powering a dictionary spell checker.", "tags": ["C++", "Data Structures"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Doubly-Linked-List-and-Spell-Checker-Cpp-Project-4-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Infix Calculator", "desc": "Parsing and evaluating infix expressions with operator precedence.", "tags": ["C++", "Parsing"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-infix-calculator-Cpp-Project-5-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "A List of Chores", "desc": "A task manager built on custom list structures.", "tags": ["C++", "Data Structures"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-A-List-Of-Chores-Cpp-Project-6-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "ADT Front List", "desc": "An abstract data type for a front-access list.", "tags": ["C++", "ADT"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-an-ADT-Front-List-Cpp-Project-7-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Tree Sort & Sorting Algorithms", "desc": "Tree sort with a survey of classic sorting algorithms.", "tags": ["C++", "Algorithms"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Tree-Sort-and-other-sorting-algorithms-Cpp-Project-8-Presentation/"}, {"cat": "algo", "course": "CSCI 310", "title": "Rock-Paper-Scissors Game", "desc": "An interactive Rock-Paper-Scissors game in Java.", "tags": ["Java", "Game"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-310-Rock-Paper-Scissor-Java-Game-Presentation/"}, {"cat": "algo", "course": "CSCI 310", "title": "FIFO vs LRU", "desc": "Comparing FIFO and LRU replacement policies in C++.", "tags": ["C++", "Caching"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-310-FIFO-vs-LRU-Cpp-Homework-5-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "SQL Project", "desc": "Schema design and queries in SQL.", "tags": ["SQL", "Databases"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-414-SQL-Project-1-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Cryptocurrencies App", "desc": "A JavaScript app working with live cryptocurrency data.", "tags": ["JavaScript", "API"], "langs": ["JavaScript"], "url": "https://joliage.github.io/CSCI-414-JavaScript-Crypto-Currencies-Project-2-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "JavaScript Game", "desc": "A browser game built with vanilla JavaScript.", "tags": ["JavaScript", "Game"], "langs": ["JavaScript"], "url": "https://joliage.github.io/CSCI-414-JavaScript-Game-Project-3-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Azure Cloud Database", "desc": "Deploying and managing a database on Microsoft Azure.", "tags": ["Azure", "Cloud"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-414-Azure-Database-Project-4-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Android App Development", "desc": "A native Android application project.", "tags": ["Android", "Mobile"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-414-Android-Application-Development-Project-5-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Kali Linux & Python", "desc": "Security tooling and scripting on Kali Linux with Python.", "tags": ["Python", "Security"], "langs": ["Python"], "url": "https://joliage.github.io/CSCI-414-Kali-Linux-Python-Project-6-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Swift Final Project", "desc": "A capstone iOS application built in Swift.", "tags": ["Swift", "iOS"], "langs": ["Swift"], "url": "https://joliage.github.io/CSCI-414-Swift-Coding-Final-Project-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Error & Convergence", "desc": "Numerical error, machine precision, and rates of convergence.", "tags": ["MATLAB", "HW 2"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Error-Convergence-Matlab-Homework-2-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Finding Roots", "desc": "Bracketing and root-finding with bisection and secant methods.", "tags": ["MATLAB", "HW 3"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Finding-Root-Matlab-Homework-3-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Fixed-Point Iteration", "desc": "Fixed-point iteration schemes and their convergence conditions.", "tags": ["MATLAB", "HW 4"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Fixed-Point-Iteration-Matlab-Homework-4-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Newton's Method & Extensions", "desc": "Newton–Raphson and its variants for nonlinear equations.", "tags": ["MATLAB", "HW 5"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Newton-s-Method-Its-Extensions-Matlab-Homework-5-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Accelerating Convergence", "desc": "Error analysis with Aitken's and Richardson acceleration.", "tags": ["MATLAB", "HW 6"], "langs": ["MATLAB"], "url": "https://joliage.github.io/Math-452-Error-Analysis-Accelerating-Convergence-Matlab-Homework-6-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Cubic Splines & Parametric Curves", "desc": "Smooth cubic-spline interpolants and parametric curve fitting.", "tags": ["MATLAB", "HW 9"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Cubic-Splines-Parametric-Curves-Matlab-Homework-9-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Numerical Methods — Midterm", "desc": "Midterm review of root-finding, iteration, and error analysis.", "tags": ["MATLAB", "Midterm"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Numerical-Methods-Matlab-Midterm-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Interpolation to Integration — Final", "desc": "Final-exam coverage of interpolation, differentiation, and integration.", "tags": ["MATLAB", "Final"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Interpolation-to-Integration-Matlab-Final-Exam-Presentation/"}, {"cat": "misc", "course": "NLP", "title": "Text-to-Speech in Mooré", "desc": "Text-to-speech software for the Mooré language.", "tags": ["NLP", "Speech"], "langs": ["Python"], "url": "https://joliage.github.io/Text-to-Speech-Software-in-Moore-Language-Presentation/"}];
+
+const ICONS = {
+  github:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2.1v3.1c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9.2h4V21H3zM9 9.2h3.8V11h.1c.5-1 1.8-2 3.7-2 3.9 0 4.7 2.6 4.7 5.9V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+};
+
+const $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+
+/* ---- hero ---- */
+function renderHero(){
+  $('eyebrow').textContent = COPY.eyebrow;
+  $('hname').textContent = CONFIG.name;
+  document.title = CONFIG.name + " \u2014 Portfolio";
+
+  var role = $('role');
+  role.appendChild(el('b', null, CONFIG.role));
+  if(CONFIG.affiliation){ role.appendChild(document.createTextNode("  \u00b7  " + CONFIG.affiliation)); }
+
+  $('blurb').textContent = COPY.blurb;
+
+  var links = $('heroLinks');
+  function addLink(href, label, icon){
+    var a = el('a','hlink'); a.href = href; a.target='_blank'; a.rel='noopener noreferrer';
+    var ic = el('span'); ic.innerHTML = icon; a.appendChild(ic);
+    a.appendChild(el('span', null, label));
+    links.appendChild(a);
+  }
+  if(CONFIG.github)  addLink(CONFIG.github, "GitHub", ICONS.github);
+  if(CONFIG.email)   addLink("mailto:"+CONFIG.email, "Email", ICONS.mail);
+  if(CONFIG.linkedin)addLink(CONFIG.linkedin, "LinkedIn", ICONS.linkedin);
+
+  var spec = $('spec');
+  function specItem(num, label){ var s=el('span'); s.appendChild(el('b',null,num)); s.appendChild(document.createTextNode(" "+label)); return s; }
+  function sep(){ return el('span','sep','/'); }
+  spec.appendChild(specItem(String(PROJECTS.length), "Presentations"));
+  spec.appendChild(sep());
+  spec.appendChild(specItem(String(CAT_ORDER.length), "Fields"));
+  spec.appendChild(sep());
+  spec.appendChild(specItem(String(LANG_ORDER.length), "Languages"));
+
+  // brand + footer
+  var brand = $('brand');
+  brand.appendChild(el('span', null, CONFIG.handle));
+  brand.appendChild(el('span','slash','/'));
+  brand.appendChild(el('span','dim','portfolio'));
+
+  $('searchIcon').innerHTML = ICONS.search;
+  $('year').textContent = new Date().getFullYear();
+  $('footName').textContent = CONFIG.name;
+  $('footHandle').textContent = CONFIG.handle;
+  if(CONFIG.github) $('footGh').href = CONFIG.github; else $('footGh').style.display='none';
+}
+
+/* ---- state ---- */
+var activeCat = 'all';
+var activeLang = 'all';
+var query = '';
+var cardEls = [];
+
+/* ---- chips ---- */
+function buildChips(){
+  var box = $('chips');
+  function make(key, label, color, count){
+    var b = el('button','chip'); b.type='button'; b.setAttribute('aria-pressed', key==='all'?'true':'false'); b.dataset.cat = key;
+    var dot = el('span','dot'); if(color) dot.style.setProperty('--c', color); else dot.style.background='var(--muted)';
+    b.appendChild(dot);
+    b.appendChild(el('span', null, label));
+    b.appendChild(el('span','ct', String(count)));
+    b.addEventListener('click', function(){ setCat(key); });
+    box.appendChild(b);
+  }
+  make('all', 'All', null, PROJECTS.length);
+  CAT_ORDER.forEach(function(k){
+    var n = PROJECTS.filter(function(p){ return p.cat===k; }).length;
+    if(n>0) make(k, CATS[k].label, CATS[k].color, n);
+  });
+}
+
+function setCat(key){
+  activeCat = key;
+  var chips = $('chips').querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++){ chips[i].setAttribute('aria-pressed', chips[i].dataset.cat===key ? 'true':'false'); }
+  apply();
+}
+
+function buildLangChips(){
+  var box = $('langChips');
+  function make(key, label, count){
+    var b = el('button','chip chip--lang'); b.type='button';
+    b.setAttribute('aria-pressed', key==='all'?'true':'false'); b.dataset.lang = key;
+    b.appendChild(el('span', null, label));
+    b.appendChild(el('span','ct', String(count)));
+    b.addEventListener('click', function(){ setLang(key); });
+    box.appendChild(b);
+  }
+  make('all', 'All', PROJECTS.length);
+  LANG_ORDER.forEach(function(L){
+    var n = PROJECTS.filter(function(p){ return p.langs.indexOf(L)!==-1; }).length;
+    if(n>0) make(L, L, n);
+  });
+}
+
+function setLang(key){
+  activeLang = key;
+  var chips = $('langChips').querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++){ chips[i].setAttribute('aria-pressed', chips[i].dataset.lang===key ? 'true':'false'); }
+  apply();
+}
+
+/* ---- cards ---- */
+function buildCards(){
+  var grid = $('grid');
+  PROJECTS.forEach(function(p){
+    var color = CATS[p.cat].color;
+    var catLabel = CATS[p.cat].label;
+    var a = el('a','card');
+    a.href = p.url; a.target='_blank'; a.rel='noopener noreferrer';
+    a.style.setProperty('--c', color);
+    a.dataset.cat = p.cat;
+    a.dataset.langs = p.langs.join('|').toLowerCase();
+    a.dataset.text = (p.course+' '+p.title+' '+p.desc+' '+p.tags.join(' ')+' '+p.langs.join(' ')+' '+catLabel).toLowerCase();
+    a.setAttribute('aria-label', 'Open ' + p.title + ' (' + p.course + ') presentation in a new tab');
+
+    a.appendChild(el('span','card-tab'));
+
+    var head = el('div','chead');
+    head.appendChild(el('span','course', p.course));
+    head.appendChild(el('span','arrow','\u2197'));
+    a.appendChild(head);
+
+    a.appendChild(el('h3','ctitle', p.title));
+    a.appendChild(el('p','cdesc', p.desc));
+
+    var meta = el('div','cmeta');
+    var pill = el('span','pill');
+    pill.appendChild(el('span','dot'));
+    pill.appendChild(el('span', null, catLabel));
+    meta.appendChild(pill);
+    var tags = el('div','tags');
+    p.langs.forEach(function(l){ tags.appendChild(el('span','tag lang', l)); });
+    var langSet = {};
+    p.langs.forEach(function(l){ langSet[l.toLowerCase()] = 1; });
+    p.tags.forEach(function(t){ if(!langSet[t.toLowerCase()]) tags.appendChild(el('span','tag', t)); });
+    meta.appendChild(tags);
+    a.appendChild(meta);
+
+    grid.appendChild(a);
+    cardEls.push(a);
+  });
+}
+
+/* ---- filter ---- */
+function activeFilterLabel(){
+  var parts = [];
+  if(activeLang!=='all') parts.push(activeLang);
+  if(activeCat!=='all') parts.push(CATS[activeCat].label);
+  return parts.join(' \u00b7 ');
+}
+function apply(){
+  var langKey = (activeLang==='all') ? null : ('|' + activeLang.toLowerCase() + '|');
+  var visible = 0;
+  for(var i=0;i<cardEls.length;i++){
+    var c = cardEls[i];
+    var okCat  = (activeCat==='all'  || c.dataset.cat===activeCat);
+    var okLang = (langKey===null     || ('|' + c.dataset.langs + '|').indexOf(langKey)!==-1);
+    var okText = (query===''         || c.dataset.text.indexOf(query)!==-1);
+    var ok = okCat && okLang && okText;
+    c.classList.toggle('is-hidden', !ok);
+    if(ok) visible++;
+  }
+  var label = activeFilterLabel();
+  $('resultsTitle').textContent = label || 'All work';
+  $('count').textContent = visible + ' / ' + PROJECTS.length;
+  var empty = $('empty');
+  empty.classList.toggle('show', visible===0);
+  if(visible===0){
+    var head = query ? ('Nothing matched \u201c' + query + '\u201d') : 'No projects';
+    $('emptyMsg').textContent = head + (label ? (' in ' + label) : '') + '.';
+  }
+}
+
+/* ---- reveal animation ---- */
+function reveal(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ cardEls.forEach(function(c){ c.classList.add('in'); }); return; }
+  cardEls.forEach(function(c,i){ c.style.transitionDelay = (Math.min(i,28)*16) + 'ms'; });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    cardEls.forEach(function(c){ c.classList.add('in'); });
+  });});
+  setTimeout(function(){ cardEls.forEach(function(c){ c.style.transitionDelay=''; }); }, 1100);
+}
+
+/* ---- theme ---- */
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  var btn = $('themeBtn');
+  btn.innerHTML = (t==='light') ? ICONS.moon : ICONS.sun;
+  btn.setAttribute('aria-label', t==='light' ? 'Switch to dark theme' : 'Switch to light theme');
+  try{ localStorage.setItem('portfolio-theme', t); }catch(e){}
+}
+function initTheme(){
+  var saved=null; try{ saved=localStorage.getItem('portfolio-theme'); }catch(e){}
+  var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  setTheme(saved || (prefersLight ? 'light' : 'dark'));
+  $('themeBtn').addEventListener('click', function(){
+    setTheme(document.documentElement.getAttribute('data-theme')==='light' ? 'dark' : 'light');
+  });
+}
+
+/* ---- init ---- */
+renderHero();
+buildChips();
+buildLangChips();
+buildCards();
+initTheme();
+apply();
+reveal();
+
+$('search').addEventListener('input', function(e){ query = e.target.value.trim().toLowerCase(); apply(); });
+function doReset(){ query=''; $('search').value=''; setCat('all'); setLang('all'); }
+$('reset').addEventListener('click', doReset);
+$('reset').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); doReset(); } });
+</script>
+</body>
+</html>
