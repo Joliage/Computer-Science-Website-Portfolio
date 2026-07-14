@@ -3,158 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF9F1">
 <title>Portfolio — Interactive Presentations</title>
-<meta name="description" content="An indexed catalog of coursework: interactive presentations across numerical methods, systems programming, databases, machine learning, and data engineering.">
+<meta name="description" content="A lovingly curated portfolio of interactive presentations across computer science and applied mathematics — numerical methods, systems programming, databases, machine learning, and data engineering.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D34E7E' d='M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0E16; --surface:#141A28; --surface-2:#1B2334;
-  --line:#283145; --line-soft:#1C2434;
-  --text:#EAEEF7; --muted:#9AA4BC; --faint:#69748E;
-  --ring:#4D7FE0;
-  --radius:14px; --maxw:1180px;
-  --fd:'Space Grotesk',system-ui,sans-serif;
-  --fb:'IBM Plex Sans',system-ui,sans-serif;
-  --fm:'IBM Plex Mono',ui-monospace,monospace;
+  --bg:#FFF9F1; --surface:#FFFFFF; --surface-2:#FBF0E6;
+  --line:#EFD9CF; --line-soft:#F6E9DF;
+  --text:#4B2734; --muted:#96606E; --faint:#C09AA0;
+  --rasp:#D34E7E; --rouge:#B93A5E; --blue:#7FB0DC; --gold:#D9A441; --goldline:#E4C79A;
+  --ring:#D34E7E;
+  --lace:color-mix(in srgb,var(--rasp) 13%,transparent);
+  --shadow-c:rgba(191,106,133,.15);
+  --radius:22px; --maxw:1180px;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'Nunito Sans',system-ui,sans-serif;
+  --fm:'Space Mono',ui-monospace,monospace;
+  --fs:'Great Vibes',cursive;
 }
-[data-theme="light"]{
-  --bg:#F6F7FB; --surface:#FFFFFF; --surface-2:#F1F3F9;
-  --line:#E3E7F0; --line-soft:#ECEFF6;
-  --text:#141A28; --muted:#5B647B; --faint:#929BB2;
-  --ring:#3C6FE0;
+[data-theme="velvet"]{
+  --bg:#2A181E; --surface:#36222B; --surface-2:#412B35;
+  --line:#553640; --line-soft:#402A33;
+  --text:#F8ECE9; --muted:#D6A9B4; --faint:#946670;
+  --rasp:#EF87AC; --rouge:#F5A9C2; --blue:#9CC4E8; --gold:#E7C284; --goldline:#8A6A4A;
+  --ring:#EF87AC;
+  --lace:color-mix(in srgb,var(--rasp) 9%,transparent);
+  --shadow-c:rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:radial-gradient(var(--lace) 1.3px,transparent 1.4px),radial-gradient(var(--lace) 1.3px,transparent 1.4px);
+  background-size:22px 22px;background-position:0 0,11px 11px}
 a{color:inherit;text-decoration:none}
 svg{display:block}
+::selection{background:#BFDCF2;color:#37364F}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
 
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
-.hero::before{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:34px 34px;opacity:.18;
-  -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000,transparent 70%);
-  mask-image:radial-gradient(120% 78% at 50% 0%,#000,transparent 70%);pointer-events:none}
-.hero-inner{position:relative;padding:74px 0 56px}
-.eyebrow{font-family:var(--fm);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
-.name{font-family:var(--fd);font-weight:600;font-size:clamp(38px,7.5vw,68px);line-height:1.02;letter-spacing:-.022em;margin:16px 0 0}
-.role{font-size:clamp(15px,2.4vw,20px);color:var(--muted);margin:14px 0 0;font-weight:500}
-.role b{color:var(--text);font-weight:600}
-.blurb{max-width:60ch;color:var(--muted);margin:20px 0 0;font-size:16.5px}
-.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.hlink{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;font-weight:500;transition:border-color .2s,transform .2s}
-.hlink:hover{border-color:var(--muted);transform:translateY(-1px)}
-.hlink svg{width:16px;height:16px}
-.spec{font-family:var(--fm);font-size:12.5px;color:var(--faint);margin:30px 0 0;letter-spacing:.03em;display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center}
-.spec b{color:var(--muted);font-weight:600}
-.spec .sep{opacity:.45}
+/* ============ hero ============ */
+.hero{position:relative;overflow:hidden;padding:64px 0 0}
+.heart-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.fheart{position:absolute;bottom:-34px;left:var(--x,50%);width:var(--s,15px);opacity:0;animation:floatUp var(--dur,13s) linear var(--delay,0s) infinite}
+.fheart svg{width:100%;height:auto;fill:var(--hc,#F2A9C3);animation:heartSway 3.4s ease-in-out infinite alternate}
+@keyframes floatUp{0%{transform:translate3d(0,0,0) rotate(-8deg);opacity:0}10%{opacity:.75}85%{opacity:.6}100%{transform:translate3d(var(--sw,24px),calc(-1 * var(--fh,640px)),0) rotate(14deg);opacity:0}}
+@keyframes heartSway{from{transform:translateX(-6px) rotate(-7deg)}to{transform:translateX(6px) rotate(8deg)}}
 
-/* ---------- sticky controls ---------- */
-.controls{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--line)}
+.ribbon-curl{position:absolute;z-index:1;pointer-events:none}
+.rc-l{left:-14px;top:14%;width:88px}
+.rc-r{right:-14px;top:26%;width:88px;transform:scaleX(-1)}
+.accent-heart{position:absolute;z-index:1;pointer-events:none;animation:pulseH 3.6s ease-in-out infinite}
+.accent-heart svg{width:100%;height:100%}
+.ah1{top:12%;left:11%;width:15px;color:var(--rasp);animation-delay:.3s}
+.ah2{top:20%;right:14%;width:12px;color:var(--blue);animation-delay:1.4s}
+.ah3{top:64%;left:7%;width:11px;color:var(--gold);animation-delay:2.2s}
+.ah4{top:70%;right:8%;width:16px;color:var(--rasp);animation-delay:.9s}
+@keyframes pulseH{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:.95;transform:scale(1.1)}}
+
+.hero-card{position:relative;z-index:3;max-width:900px;margin:36px auto 0;background:var(--surface);border:1px solid var(--goldline);border-radius:26px;padding:66px 40px 52px;text-align:center;box-shadow:0 18px 50px var(--shadow-c)}
+.hero-card::before{content:"";position:absolute;inset:9px;border:1px solid color-mix(in srgb,var(--goldline) 70%,transparent);border-radius:19px;pointer-events:none}
+.pearlswag{position:absolute;top:-7px;left:36px;right:36px;height:52px;width:calc(100% - 72px);pointer-events:none}
+.pearlswag circle{fill:#FBF2E2;stroke:#DDBE93;stroke-width:1}
+[data-theme="velvet"] .pearlswag circle{fill:#F4E3C8;stroke:#A8845B}
+.bigbow{position:absolute;top:-37px;left:50%;transform:translateX(-50%);width:118px;pointer-events:none;filter:drop-shadow(0 5px 9px var(--shadow-c))}
+
+.eyebrow{font-family:var(--fs);font-size:clamp(28px,4.4vw,38px);color:var(--rasp);line-height:1.1}
+.name{font-family:var(--fd);font-weight:700;font-size:clamp(40px,7.4vw,68px);line-height:1.06;letter-spacing:-.01em;margin:8px 0 0;color:var(--text)}
+.swash{width:clamp(180px,30vw,270px);margin:12px auto 0;color:var(--rasp)}
+.role{font-size:clamp(14px,2.2vw,17px);color:var(--muted);margin:16px 0 0;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.role b{color:var(--text);font-weight:700}
+.blurb{max-width:58ch;color:var(--muted);margin:18px auto 0;font-size:16.5px}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0;justify-content:center}
+.hlink{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;font-weight:700;color:var(--text);cursor:pointer;font-family:var(--fb);transition:border-color .2s,transform .2s,box-shadow .2s,background .2s}
+.hlink:hover{border-color:var(--rasp);transform:translateY(-2px);box-shadow:0 9px 22px var(--shadow-c)}
+.hlink svg{width:16px;height:16px}
+.hlink.primary{background:var(--rasp);color:#FFF9F5;border-color:var(--rasp)}
+.hlink.primary:hover{background:var(--rouge);border-color:var(--rouge);box-shadow:0 11px 26px color-mix(in srgb,var(--rasp) 42%,transparent)}
+.hlink.surprise .hh{color:var(--rasp);font-size:15px;line-height:1}
+.lockets{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:34px 0 0;justify-content:center}
+.locket{display:flex;flex-direction:column;align-items:center;gap:9px}
+.locket .ring{width:92px;height:92px;border-radius:50%;background:var(--surface);border:1px solid var(--goldline);box-shadow:0 0 0 4px var(--surface),0 0 0 5px var(--goldline),0 8px 20px var(--shadow-c);display:flex;align-items:center;justify-content:center}
+.locket .num{font-family:var(--fd);font-weight:700;font-size:30px;color:var(--rasp)}
+.locket .lab{font-size:10.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--faint)}
+.lsep{color:var(--rasp);font-size:13px;opacity:.7;padding-bottom:26px}
+
+.scallop{position:relative;z-index:2;height:26px;margin-top:52px}
+.scallop svg{width:100%;height:100%}
+
+/* ============ sticky controls ============ */
+.controls{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);border-bottom:1px solid var(--line-soft)}
 .ctop{display:flex;align-items:center;gap:14px;padding:12px 0}
-.brand{font-family:var(--fm);font-weight:600;font-size:14px;letter-spacing:.01em;white-space:nowrap}
-.brand .slash{color:var(--ring);margin:0 1px}
+.brand{font-family:var(--fm);font-weight:400;font-size:13.5px;white-space:nowrap}
+.brand .hch{color:var(--rasp);margin:0 5px;font-family:var(--fb)}
 .brand .dim{color:var(--faint)}
 .spacer{flex:1}
-.search{position:relative;flex:0 1 280px;min-width:150px}
-.search input{width:100%;padding:9px 12px 9px 34px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--fb);font-size:14px;outline:none;transition:border-color .2s}
+.search{position:relative;flex:0 1 300px;min-width:160px}
+.search input{width:100%;padding:10px 14px 10px 36px;background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--text);font-family:var(--fb);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
 .search input::placeholder{color:var(--faint)}
-.search input:focus{border-color:var(--ring)}
-.search .si{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint)}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .2s,transform .2s;flex:none}
-.icon-btn:hover{border-color:var(--muted)}
+.search input:focus{border-color:var(--rasp);box-shadow:0 0 0 4px color-mix(in srgb,var(--rasp) 15%,transparent)}
+.search .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--rasp);cursor:pointer;transition:border-color .2s,transform .25s,box-shadow .2s;flex:none}
+.icon-btn:hover{border-color:var(--rasp);transform:scale(1.08);box-shadow:0 6px 16px var(--shadow-c)}
 .icon-btn svg{width:17px;height:17px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.filters{display:flex;flex-direction:column;gap:5px;padding:2px 0 12px}
+.frow2{display:flex;align-items:center;gap:12px}
+.flabel{flex:none;width:86px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.flabel::before{content:"\2665";color:var(--rasp);margin-right:6px;font-size:9px}
+.frow2 .chips{flex:1 1 auto;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px 0;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-family:var(--fb);font-size:13.5px;font-weight:500;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
-.chip:hover{color:var(--text);border-color:var(--muted)}
-.chip[aria-pressed="true"]{background:var(--surface-2);color:var(--text);border-color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-family:var(--fb);font-size:13.5px;font-weight:600;cursor:pointer;transition:color .18s,border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.chip:hover{color:var(--text);border-color:var(--rasp);transform:translateY(-1px)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--rasp);color:#FFF7F2;border-color:var(--rasp);box-shadow:0 5px 14px color-mix(in srgb,var(--rasp) 35%,transparent)}
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));flex:none}
-.chip .ct{font-family:var(--fm);font-size:11.5px;color:var(--faint)}
-.chip[aria-pressed="true"] .ct{color:var(--muted)}
+.chip[aria-pressed="true"] .dot{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.chip .ct{font-family:var(--fm);font-size:11px;color:var(--faint)}
+.chip[aria-pressed="true"] .ct{color:rgba(255,247,242,.85)}
+.chip--lang{font-family:var(--fm);font-size:12px}
 
-/* two stacked filter rows (field + language) */
-.filters{display:flex;flex-direction:column;gap:6px;padding:2px 0 12px}
-.frow2{display:flex;align-items:center;gap:11px}
-.flabel{flex:none;width:64px;font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.frow2 .chips{flex:1 1 auto;min-width:0;padding:2px 0}
-.chip--lang{font-family:var(--fm);font-size:12.5px;letter-spacing:.01em}
-.chip--lang .ct{font-size:11px}
-/* language tags on cards, distinguished from concept tags */
-.tag.lang{color:var(--text);font-weight:600;border-color:color-mix(in srgb,var(--c) 42%,var(--line));background:color-mix(in srgb,var(--c) 12%,var(--surface-2))}
-
-/* ---------- results ---------- */
-.results{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:26px 0 14px;flex-wrap:wrap}
-.results h2{font-family:var(--fd);font-weight:600;font-size:20px;letter-spacing:-.01em;margin:0}
-.count{font-family:var(--fm);font-size:12.5px;color:var(--faint)}
-
-/* ---------- grid + cards ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:16px;padding:0 0 8px}
-.card{position:relative;display:flex;flex-direction:column;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,border-color .2s ease,background .2s ease}
+/* ============ results + grid ============ */
+.results{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:30px 0 16px;flex-wrap:wrap}
+.results h2{font-family:var(--fd);font-weight:600;font-size:23px;letter-spacing:-.01em;margin:0}
+.results h2::before{content:"\2766";color:var(--rasp);margin-right:10px;font-weight:400}
+.count{font-family:var(--fm);font-size:12px;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:18px;padding:0 0 8px}
+.card{position:relative;display:flex;flex-direction:column;padding:26px 18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 3px 12px var(--shadow-c);
+  opacity:0;transform:translateY(16px) scale(.985);
+  transition:opacity .55s ease,transform .55s ease,border-color .22s ease,box-shadow .25s ease}
+.card::before{content:"";position:absolute;inset:8px;border:1px dashed color-mix(in srgb,var(--line) 85%,var(--c) 15%);border-radius:15px;pointer-events:none;transition:border-color .25s}
 .card.in{opacity:1;transform:none}
 .card.is-hidden{display:none}
-.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:var(--surface-2);transform:translateY(-3px)}
+.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));transform:translateY(-5px) scale(1.012);box-shadow:0 18px 36px color-mix(in srgb,var(--c) 22%,transparent)}
+.card:hover::before{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
 .card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
-.card-tab{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c);opacity:.9}
-.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
-.course{font-family:var(--fm);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:600}
-[data-theme="light"] .course{color:var(--muted)}
-.arrow{font-size:15px;color:var(--faint);transition:transform .2s,color .2s;line-height:1}
-.card:hover .arrow{color:var(--text);transform:translate(2px,-2px)}
-.ctitle{font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.22;letter-spacing:-.01em;margin:11px 0 0;color:var(--text)}
-.cdesc{color:var(--muted);font-size:13.6px;line-height:1.5;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-trim{position:absolute;left:14px;right:14px;top:0;height:9px;background-image:radial-gradient(circle at 7px 0px,var(--c) 6.6px,transparent 7.2px);background-size:14px 9px;background-repeat:repeat-x;opacity:.92}
+.cbow{position:absolute;top:-4px;right:16px;width:30px;transform:scale(0) rotate(-24deg);transform-origin:center;transition:transform .34s cubic-bezier(.34,1.6,.64,1);pointer-events:none;z-index:2}
+.card:hover .cbow{transform:scale(1) rotate(0deg)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.course{font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 62%,var(--text));font-weight:700}
+.arrow{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;font-size:13px;color:color-mix(in srgb,var(--c) 70%,var(--text));background:color-mix(in srgb,var(--c) 12%,var(--surface));transition:transform .22s,background .22s,color .22s;line-height:1}
+.card:hover .arrow{background:var(--c);color:#fff;transform:translate(2px,-2px)}
+.ctitle{font-family:var(--fd);font-weight:600;font-size:17.5px;line-height:1.26;margin:11px 0 0;color:var(--text)}
+.cdesc{color:var(--muted);font-size:13.6px;line-height:1.52;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cmeta{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:9px}
-.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--faint);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--faint);font-weight:600}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-family:var(--fm);font-size:10.5px;letter-spacing:.02em;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:3px 7px;border-radius:6px}
+.tag{font-family:var(--fm);font-size:10px;letter-spacing:.02em;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.tag.lang{color:color-mix(in srgb,var(--c) 60%,var(--text));font-weight:700;border-color:color-mix(in srgb,var(--c) 42%,var(--line));background:color-mix(in srgb,var(--c) 13%,var(--surface))}
 
-/* ---------- empty ---------- */
-.empty{display:none;text-align:center;padding:64px 20px;color:var(--muted)}
+/* ============ empty state ============ */
+.empty{display:none;text-align:center;padding:56px 20px;color:var(--muted)}
 .empty.show{display:block}
-.empty .big{font-family:var(--fd);font-size:22px;color:var(--text);margin:0 0 6px}
-.empty .reset{margin-top:18px;display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;background:var(--surface)}
-.empty .reset:hover{border-color:var(--muted)}
+.empty .ebow{width:74px;margin:0 auto 14px}
+.empty .big{font-family:var(--fd);font-size:23px;color:var(--text);margin:0 0 6px}
+.empty .reset{margin-top:18px;display:inline-block;padding:11px 22px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;background:var(--surface);transition:border-color .2s,box-shadow .2s}
+.empty .reset:hover{border-color:var(--rasp);box-shadow:0 6px 16px var(--shadow-c)}
 
-/* ---------- footer ---------- */
-.footer{border-top:1px solid var(--line-soft);margin-top:42px;padding:30px 0 54px;color:var(--faint);font-size:13.5px}
+/* ============ flourish + footer ============ */
+.flourish{display:flex;align-items:center;justify-content:center;gap:12px;margin:44px 0 0;color:var(--goldline)}
+.flourish .fl-line{height:1px;flex:0 1 180px;background:linear-gradient(90deg,transparent,var(--goldline))}
+.flourish .fl-line.r{background:linear-gradient(90deg,var(--goldline),transparent)}
+.flourish .fl-pearl{width:6px;height:6px;border-radius:50%;background:#FBF2E2;border:1px solid #DDBE93}
+[data-theme="velvet"] .flourish .fl-pearl{background:#F4E3C8;border-color:#A8845B}
+.flourish .fl-bow{width:34px;color:var(--rasp)}
+.footer{padding:26px 0 58px;color:var(--faint);font-size:13.5px}
 .frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
-.footer a:hover{color:var(--text)}
-.footer .fm{font-family:var(--fm);font-size:12px}
+.footer a:hover{color:var(--rasp)}
+.footer .fm{font-family:var(--fm);font-size:11.5px}
+.footer .heart{color:var(--rasp)}
 
-/* ---------- noscript ---------- */
+/* ============ back to top ============ */
+.toTop{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border:none;border-radius:50%;background:var(--rasp);color:#FFF7F2;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px color-mix(in srgb,var(--rasp) 42%,transparent);opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s,background .2s}
+.toTop.show{opacity:1;pointer-events:auto;transform:none}
+.toTop:hover{transform:translateY(-3px);background:var(--rouge)}
+.toTop svg{width:19px;height:19px}
+
+/* ============ trail + burst ============ */
+.trail{position:fixed;z-index:80;pointer-events:none;width:12px;height:12px;transform:translate(-50%,-50%);animation:trailPop .72s ease-out forwards}
+.trail svg{width:100%;height:100%;fill:currentColor}
+@keyframes trailPop{0%{opacity:.95;transform:translate(-50%,-50%) scale(.4) rotate(-12deg)}100%{opacity:0;transform:translate(-50%,-34%) scale(1.1) rotate(16deg)}}
+.burstp{position:fixed;z-index:80;pointer-events:none;width:13px;height:13px;transform:translate(-50%,-50%);animation:burstFly .82s ease-out forwards}
+.burstp svg{width:100%;height:100%;fill:currentColor}
+@keyframes burstFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.5) rotate(0deg)}100%{opacity:0;transform:translate(calc(-50% + var(--bx,40px)),calc(-50% + var(--by,-40px))) scale(1.05) rotate(140deg)}}
+
+/* ============ noscript ============ */
 .ns-wrap{max-width:760px;margin:0 auto;padding:48px 22px}
 .ns-wrap h1{font-family:var(--fd)}
 .ns-wrap h2{font-family:var(--fd);margin-top:28px;font-size:18px}
-.ns-wrap a{color:var(--ring)}
+.ns-wrap a{color:var(--rasp)}
 .ns-wrap li{margin:5px 0}
 
+@media (max-width:720px){
+  .rc-l,.rc-r{width:58px}
+  .hero-card{padding:58px 22px 44px;margin:34px 14px 0}
+  .bigbow{width:96px;top:-30px}
+  .pearlswag{left:22px;right:22px;width:calc(100% - 44px)}
+}
 @media (max-width:560px){
-  .hero-inner{padding:54px 0 40px}
+  .hero{padding-top:52px}
   .ctop{flex-wrap:wrap}
   .search{order:3;flex:1 1 100%}
+  .flabel{width:76px}
+  .locket .ring{width:80px;height:80px}
+  .locket .num{font-size:26px}
+  .lsep{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .card{opacity:1;transform:none;transition:border-color .2s,background .2s}
-  .hlink:hover,.card:hover,.icon-btn:hover{transform:none}
+  .fheart,.fheart svg,.accent-heart{animation:none}
+  .fheart{display:none}
+  .card{opacity:1;transform:none;transition:border-color .2s,box-shadow .2s}
+  .cbow{transition:none}
+  .hlink:hover,.card:hover,.icon-btn:hover,.chip:hover,.toTop:hover{transform:none}
 }
 </style>
 </head>
 <body>
 
-<div class="hero"><div class="wrap hero-inner">
-  <div class="eyebrow" id="eyebrow"></div>
-  <h1 class="name" id="hname"></h1>
-  <div class="role" id="role"></div>
-  <p class="blurb" id="blurb"></p>
-  <div class="hero-links" id="heroLinks"></div>
-  <div class="spec" id="spec"></div>
-</div></div>
+<header class="hero">
+  <div class="heart-layer" id="hearts" aria-hidden="true"></div>
+
+  <svg class="ribbon-curl rc-l" viewBox="0 0 90 240" fill="none" aria-hidden="true">
+    <path d="M18 4 C66 44 -8 84 40 122 C78 152 18 196 46 234" stroke="var(--blue)" stroke-width="11" stroke-linecap="round" opacity=".8"/>
+    <path d="M18 4 C66 44 -8 84 40 122 C78 152 18 196 46 234" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+  </svg>
+  <svg class="ribbon-curl rc-r" viewBox="0 0 90 240" fill="none" aria-hidden="true">
+    <path d="M18 4 C66 44 -8 84 40 122 C78 152 18 196 46 234" stroke="var(--gold)" stroke-width="11" stroke-linecap="round" opacity=".72"/>
+    <path d="M18 4 C66 44 -8 84 40 122 C78 152 18 196 46 234" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+  </svg>
+
+  <span class="accent-heart ah1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z"/></svg></span>
+  <span class="accent-heart ah2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z"/></svg></span>
+  <span class="accent-heart ah3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z"/></svg></span>
+  <span class="accent-heart ah4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z"/></svg></span>
+
+  <div class="hero-card wrap">
+    <svg class="pearlswag" viewBox="0 0 800 52" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="10"  cy="6"  r="5"/><circle cx="76"  cy="15" r="5"/><circle cx="142" cy="23" r="5"/>
+      <circle cx="208" cy="30" r="5"/><circle cx="274" cy="36" r="5"/><circle cx="340" cy="40" r="5"/>
+      <circle cx="400" cy="41" r="5"/>
+      <circle cx="460" cy="40" r="5"/><circle cx="526" cy="36" r="5"/><circle cx="592" cy="30" r="5"/>
+      <circle cx="658" cy="23" r="5"/><circle cx="724" cy="15" r="5"/><circle cx="790" cy="6"  r="5"/>
+    </svg>
+    <svg class="bigbow" viewBox="0 0 120 92" aria-hidden="true">
+      <path d="M52 48 C40 66 32 78 20 86 C27 70 34 57 45 44Z" fill="#C4577E"/>
+      <path d="M68 48 C80 66 88 78 100 86 C93 70 86 57 75 44Z" fill="#C4577E"/>
+      <path d="M57 36 C36 8 6 14 10 36 C13 55 42 55 57 42Z" fill="#E5799F"/>
+      <path d="M63 36 C84 8 114 14 110 36 C107 55 78 55 63 42Z" fill="#E5799F"/>
+      <path d="M53 34 C38 16 16 18 17 34 C18 47 40 49 53 40Z" fill="#F1A2BE" opacity=".7"/>
+      <path d="M67 34 C82 16 104 18 103 34 C102 47 80 49 67 40Z" fill="#F1A2BE" opacity=".7"/>
+      <rect x="49" y="30" width="22" height="19" rx="7" fill="#C4577E"/>
+      <rect x="52.5" y="33" width="15" height="13" rx="5" fill="#E5799F"/>
+    </svg>
+
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 class="name" id="hname"></h1>
+    <svg class="swash" viewBox="0 0 270 26" fill="none" aria-hidden="true">
+      <path d="M6 15 C70 4 200 4 264 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M135 9 C132 6 128.5 6.5 128.5 9.4 C128.5 11.8 131.5 13.6 135 16 C138.5 13.6 141.5 11.8 141.5 9.4 C141.5 6.5 138 6 135 9Z" fill="currentColor"/>
+    </svg>
+    <div class="role" id="role"></div>
+    <p class="blurb" id="blurb"></p>
+    <div class="hero-links" id="heroLinks"></div>
+    <div class="lockets" id="stats"></div>
+  </div>
+
+  <div class="scallop" aria-hidden="true"><svg viewBox="0 0 1440 26" preserveAspectRatio="none"><path d="M0 26 L0 18 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 a45 16 0 0 1 90 0 L1440 26 Z" style="fill:color-mix(in srgb,var(--rasp) 16%,var(--bg))"/></svg></div>
+</header>
 
 <div class="controls"><div class="wrap">
   <div class="ctop">
@@ -176,17 +297,35 @@ svg{display:block}
   </div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">
+    <svg class="ebow" viewBox="0 0 120 92" aria-hidden="true">
+      <path d="M52 48 C40 66 32 78 20 86 C27 70 34 57 45 44Z" fill="#C4577E"/>
+      <path d="M68 48 C80 66 88 78 100 86 C93 70 86 57 75 44Z" fill="#C4577E"/>
+      <path d="M57 36 C36 8 6 14 10 36 C13 55 42 55 57 42Z" fill="#E5799F"/>
+      <path d="M63 36 C84 8 114 14 110 36 C107 55 78 55 63 42Z" fill="#E5799F"/>
+      <rect x="49" y="30" width="22" height="19" rx="7" fill="#C4577E"/>
+      <rect x="52.5" y="33" width="15" height="13" rx="5" fill="#E5799F"/>
+    </svg>
     <p class="big">No matches</p>
     <p id="emptyMsg">Nothing matched that search.</p>
     <span class="reset" id="reset" role="button" tabindex="0">Clear filters</span>
+  </div>
+
+  <div class="flourish" aria-hidden="true">
+    <span class="fl-line"></span><span class="fl-pearl"></span><span class="fl-pearl"></span>
+    <svg class="fl-bow" viewBox="0 0 120 92" fill="currentColor" aria-hidden="true"><path d="M52 48 C40 66 32 78 20 86 C27 70 34 57 45 44Z" opacity=".75"/><path d="M68 48 C80 66 88 78 100 86 C93 70 86 57 75 44Z" opacity=".75"/><path d="M57 36 C36 8 6 14 10 36 C13 55 42 55 57 42Z"/><path d="M63 36 C84 8 114 14 110 36 C107 55 78 55 63 42Z"/><rect x="50" y="31" width="20" height="17" rx="6"/></svg>
+    <span class="fl-pearl"></span><span class="fl-pearl"></span><span class="fl-line r"></span>
   </div>
 </main>
 
 <footer class="footer"><div class="wrap frow">
   <span>&copy; <span id="year"></span> <span id="footName"></span></span>
-  <span class="fm">Each tile opens the full deck on GitHub Pages</span>
+  <span class="fm">stitched together with <span class="heart">&#9829;</span> and clean code</span>
   <a id="footGh" target="_blank" rel="noopener noreferrer">github.com/<span id="footHandle"></span></a>
 </div></footer>
+
+<button class="toTop" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z"/></svg>
+</button>
 
 <noscript>
 <div class="ns-wrap"><h1>Portfolio</h1><p>Enable JavaScript for the full experience. Direct links below.</p>
@@ -284,11 +423,11 @@ const CONFIG = {
 };
 
 const COPY = {
-  eyebrow: "Interactive Presentation Portfolio",
-  blurb:   "An indexed catalog of coursework \u2014 57 interactive presentations spanning numerical methods, systems programming, databases, machine learning, and data engineering. Select any tile to open the full deck."
+  eyebrow: "with love & logic",
+  blurb:   "A lovingly curated collection of 57 interactive presentations spanning computer science and applied mathematics \u2014 numerical methods, systems programming, databases, machine learning, and data engineering. Every card opens a full interactive deck; the \u201cSurprise me\u201d button picks one for you \u2665"
 };
 
-const CATS = {"data": {"label": "Data Engineering", "color": "#1FB89E"}, "ml": {"label": "Machine Learning", "color": "#E85C95"}, "se": {"label": "Software Engineering", "color": "#4D7FE0"}, "sys": {"label": "Systems Programming", "color": "#F26A47"}, "db": {"label": "Databases", "color": "#35B877"}, "algo": {"label": "Algorithms & Data Structures", "color": "#2BB3C7"}, "app": {"label": "Applied Computing", "color": "#8E6CF0"}, "num": {"label": "Numerical Methods", "color": "#D99A2B"}, "misc": {"label": "Other", "color": "#8A95AE"}};
+const CATS = {"data": {"label": "Data Engineering", "color": "#C9497B"}, "ml": {"label": "Machine Learning", "color": "#9B6FCF"}, "se": {"label": "Software Engineering", "color": "#6FA8DC"}, "sys": {"label": "Systems Programming", "color": "#DB7C8E"}, "db": {"label": "Databases", "color": "#8FBA6E"}, "algo": {"label": "Algorithms & Data Structures", "color": "#DFA036"}, "app": {"label": "Applied Computing", "color": "#7C6FC9"}, "num": {"label": "Numerical Methods", "color": "#C97C5D"}, "misc": {"label": "Other", "color": "#AC8E9C"}};
 const CAT_ORDER = ["data", "ml", "se", "sys", "db", "algo", "app", "num", "misc"];
 const LANG_ORDER = ["C++", "Java", "Python", "SQL", "MATLAB", "C", "JavaScript", "Swift"];
 const PROJECTS = [{"cat": "data", "course": "Repostat", "title": "Repostat", "desc": "Overview and architecture of a GitHub repository-statistics platform.", "tags": ["System Design", "Overview"], "langs": ["Python", "JavaScript", "SQL"], "url": "https://joliage.github.io/Repostat-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "Database Design & Data Processing", "desc": "Schema design and a raw-data processing strategy for the statistics pipeline.", "tags": ["Databases", "ETL"], "langs": ["SQL", "Python"], "url": "https://joliage.github.io/Database-Design-Raw-Data-Processing-Strategy-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "End-to-End Bot-Detection Pipeline", "desc": "A full pipeline computing metadata statistics with bot-traffic detection.", "tags": ["Pipeline", "Analytics"], "langs": ["Python", "SQL"], "url": "https://joliage.github.io/End-to-End-Pipeline-Bot-Detection-Metadata-Stats-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "Auth, APIs & Dashboard Endpoints", "desc": "User authentication with API and dashboard endpoints serving the platform.", "tags": ["API", "Auth"], "langs": ["Python", "JavaScript"], "url": "https://joliage.github.io/User-Authentication-APIs-Dashboard-Endpoints-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "Backend API Service", "desc": "Backend service exposing repository statistics through a REST API.", "tags": ["Backend", "REST"], "langs": ["Python", "SQL"], "url": "https://joliage.github.io/Backend-API-Service-for-Repository-Statistics-Presentation/"}, {"cat": "data", "course": "Data Eng", "title": "IP Quality-Score Bot Detection", "desc": "Detecting automated traffic using IP quality-score signals.", "tags": ["Security", "Detection"], "langs": ["Python"], "url": "https://joliage.github.io/IP-Quality-Score-Bot-Detection-System-Presentation/"}, {"cat": "ml", "course": "CSCI 541", "title": "Credit-Risk Classification (v2)", "desc": "Supervised classification on the German Credit Risk dataset, second iteration.", "tags": ["Python", "Classification"], "langs": ["Python"], "url": "https://joliage.github.io/CSCI-541-Project-3-Supervised-Classification-on-German-Credit-Risk-version-2-Presentation/"}, {"cat": "ml", "course": "CSCI 541", "title": "German Credit-Risk Prediction", "desc": "Predicting loan-default risk with supervised learning models.", "tags": ["Python", "ML"], "langs": ["Python"], "url": "https://joliage.github.io/CSCI-541-Project-2-German-Credit-Risk-Prediction-Presentation/"}, {"cat": "ml", "course": "Neural Nets", "title": "Minnesota Housing Prices", "desc": "A neural-network regressor estimating Minnesota home prices.", "tags": ["Neural Nets", "Regression"], "langs": ["Python"], "url": "https://joliage.github.io/Neural-Networks-Project-1-Minnesota-Housing-Prices-Presentation/"}, {"cat": "se", "course": "CSCI 695", "title": "Assignment Projects", "desc": "A collection of graduate software-engineering assignment projects.", "tags": ["Software Eng"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-695-Assignment-Projects-Presentation/"}, {"cat": "se", "course": "CSCI 695", "title": "Inventory Management System", "desc": "Design and build of an inventory management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-695-Project-Inventory-Management-System-Presentation/"}, {"cat": "se", "course": "Java", "title": "RPA Job–Department Matcher", "desc": "Robotic process automation that matches jobs to departments, in Java.", "tags": ["Java", "Automation"], "langs": ["Java"], "url": "https://joliage.github.io/Robotic-Process-Automation-and-Job-Department-Matcher-Software-in-Java-Presentation/"}, {"cat": "se", "course": "CSCI 530", "title": "Person / PersonList Reflection", "desc": "Modeling Person and PersonList with a process-data reflection.", "tags": ["Java", "OOP"], "langs": ["Java"], "url": "https://joliage.github.io/Homework-1-CSCI-530-Person-PersonList-the-Process-Data-Reflection-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Drawing Program", "desc": "An interactive editor for circles and polygons with move operations.", "tags": ["OOP", "GUI"], "langs": ["Java"], "url": "https://joliage.github.io/Project-3-Drawing-Program-Circle-Polygon-Move-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "WarehouseFSM Interface — Stage 1", "desc": "A finite-state-machine interface for warehouse operations (stage 1).", "tags": ["FSM", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-2-WarehouseFSM-Finite-State-Machine-Interface-Stage-1-Group-24-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "WarehouseFSM Interface — Stage 2", "desc": "Refining the warehouse finite-state-machine interface (stage 2).", "tags": ["FSM", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-2-WarehouseFSM-Finite-State-Machine-Interface-Stage-2-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Warehouse Management — Stage 1", "desc": "Initial design of a warehouse management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-1-Warehouse-Management-System-Stage-1-Group-24-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Warehouse Management — Stage 2", "desc": "Second design stage of the warehouse management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-1-Warehouse-Management-System-Stage-2-Group-24-CSCI-430-530-Presentation/"}, {"cat": "se", "course": "CSCI 430/530", "title": "Warehouse Management — Final Stage", "desc": "Final implementation of the warehouse management system.", "tags": ["OOP", "Design"], "langs": ["Java"], "url": "https://joliage.github.io/Project-1-Warehouse-Management-System-Final-Stage-Group-24-CSCI-430-530-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Threads & Synchronization", "desc": "POSIX threads with synchronization primitives in C.", "tags": ["C", "Concurrency"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-Threads-Synchronization-C-Language-Homework-1-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Bitwise Operators & Preprocessor", "desc": "Low-level bit manipulation and C preprocessor techniques.", "tags": ["C", "Low-level"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-Bitwise-Operators-Preprocessor-Magic-C-Project-1-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Pipes, Forks & IPC", "desc": "Interprocess communication with pipes and forked client-server processes.", "tags": ["C", "IPC"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-Pipes-Forks-the-Interface-Server-Dance-in-C-Project-2-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "TCP Sockets & Tic-Tac-Toe", "desc": "Networked Tic-Tac-Toe played over TCP sockets in C++.", "tags": ["C++", "Networking"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-312-TCP-Sockets-and-Tic-Tac-Toe-Cplusplus-Project-3-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Multiple Alarms & Signals", "desc": "Managing multiple alarms through UNIX signal handling in C++.", "tags": ["C++", "Signals"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-312-Multiple-Alarms-with-Signal-Processing-Cpp-Project-4-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "The Dining Philosophers", "desc": "The classic concurrency problem solved with synchronization in C.", "tags": ["C", "Concurrency"], "langs": ["C"], "url": "https://joliage.github.io/CSCI-312-The-Dining-Philosophers-Problem-C-Project-5-Presentation/"}, {"cat": "sys", "course": "CSCI 312", "title": "Base64 & RSA Cryptography", "desc": "Base64 encoding and RSA public-key cryptography in C++.", "tags": ["C++", "Cryptography"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-312-Base64-Encoding-RSA-Cryptography-Cplusplus-Presentation/"}, {"cat": "sys", "course": "Systems", "title": "Distributed Hash Tables & UTF-8", "desc": "Distributed hash-table concepts alongside UTF-8 character encoding.", "tags": ["Networking", "Encoding"], "langs": [], "url": "https://joliage.github.io/Distributed-Hash-Tables-UTF-8-Encoding-Presentation/"}, {"cat": "db", "course": "CSCI 411", "title": "Weather Observation Database", "desc": "Modeling and querying a weather-observation dataset.", "tags": ["SQL", "Databases"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-411-Project-1-A-Weather-Observation-Database-Presentation/"}, {"cat": "db", "course": "CSCI 411", "title": "Student Information System", "desc": "A relational database for student records and enrollment.", "tags": ["SQL", "Databases"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-411-Student-Information-System-Database-Project-2-Presentation/"}, {"cat": "db", "course": "CSCI 411", "title": "External Joins: A Join Engine", "desc": "An external-memory join engine implemented in C++.", "tags": ["C++", "Databases"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-411-External-Joins-A-Join-Engine-in-Cplusplus-Presentation/"}, {"cat": "db", "course": "SQL", "title": "Stored Procedures & Live SQL", "desc": "Relational design with stored procedures and live SQL queries.", "tags": ["SQL", "Procedures"], "langs": ["SQL"], "url": "https://joliage.github.io/Relational-Databases-Stored-Procedures-Live-SQL-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Fraction Class", "desc": "A rational-number class with arithmetic and automatic reduction.", "tags": ["C++", "OOP"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Fraction-Class-Cpp-Project-1-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "E-Commerce System", "desc": "An object-oriented e-commerce model with cart and inventory.", "tags": ["C++", "OOP"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-E-Commerce-Cpp-Project-2-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Kth Smallest Element", "desc": "A selection algorithm for the kth-smallest element.", "tags": ["C++", "Algorithms"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Kth-Smallest-Cpp-Project-3-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Doubly Linked List & Spell Checker", "desc": "A doubly linked list powering a dictionary spell checker.", "tags": ["C++", "Data Structures"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Doubly-Linked-List-and-Spell-Checker-Cpp-Project-4-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Infix Calculator", "desc": "Parsing and evaluating infix expressions with operator precedence.", "tags": ["C++", "Parsing"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-infix-calculator-Cpp-Project-5-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "A List of Chores", "desc": "A task manager built on custom list structures.", "tags": ["C++", "Data Structures"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-A-List-Of-Chores-Cpp-Project-6-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "ADT Front List", "desc": "An abstract data type for a front-access list.", "tags": ["C++", "ADT"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-an-ADT-Front-List-Cpp-Project-7-Presentation/"}, {"cat": "algo", "course": "CSCI 301", "title": "Tree Sort & Sorting Algorithms", "desc": "Tree sort with a survey of classic sorting algorithms.", "tags": ["C++", "Algorithms"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-301-Tree-Sort-and-other-sorting-algorithms-Cpp-Project-8-Presentation/"}, {"cat": "algo", "course": "CSCI 310", "title": "Rock-Paper-Scissors Game", "desc": "An interactive Rock-Paper-Scissors game in Java.", "tags": ["Java", "Game"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-310-Rock-Paper-Scissor-Java-Game-Presentation/"}, {"cat": "algo", "course": "CSCI 310", "title": "FIFO vs LRU", "desc": "Comparing FIFO and LRU replacement policies in C++.", "tags": ["C++", "Caching"], "langs": ["C++"], "url": "https://joliage.github.io/CSCI-310-FIFO-vs-LRU-Cpp-Homework-5-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "SQL Project", "desc": "Schema design and queries in SQL.", "tags": ["SQL", "Databases"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-414-SQL-Project-1-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Cryptocurrencies App", "desc": "A JavaScript app working with live cryptocurrency data.", "tags": ["JavaScript", "API"], "langs": ["JavaScript"], "url": "https://joliage.github.io/CSCI-414-JavaScript-Crypto-Currencies-Project-2-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "JavaScript Game", "desc": "A browser game built with vanilla JavaScript.", "tags": ["JavaScript", "Game"], "langs": ["JavaScript"], "url": "https://joliage.github.io/CSCI-414-JavaScript-Game-Project-3-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Azure Cloud Database", "desc": "Deploying and managing a database on Microsoft Azure.", "tags": ["Azure", "Cloud"], "langs": ["SQL"], "url": "https://joliage.github.io/CSCI-414-Azure-Database-Project-4-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Android App Development", "desc": "A native Android application project.", "tags": ["Android", "Mobile"], "langs": ["Java"], "url": "https://joliage.github.io/CSCI-414-Android-Application-Development-Project-5-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Kali Linux & Python", "desc": "Security tooling and scripting on Kali Linux with Python.", "tags": ["Python", "Security"], "langs": ["Python"], "url": "https://joliage.github.io/CSCI-414-Kali-Linux-Python-Project-6-Presentation/"}, {"cat": "app", "course": "CSCI 414", "title": "Swift Final Project", "desc": "A capstone iOS application built in Swift.", "tags": ["Swift", "iOS"], "langs": ["Swift"], "url": "https://joliage.github.io/CSCI-414-Swift-Coding-Final-Project-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Error & Convergence", "desc": "Numerical error, machine precision, and rates of convergence.", "tags": ["MATLAB", "HW 2"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Error-Convergence-Matlab-Homework-2-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Finding Roots", "desc": "Bracketing and root-finding with bisection and secant methods.", "tags": ["MATLAB", "HW 3"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Finding-Root-Matlab-Homework-3-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Fixed-Point Iteration", "desc": "Fixed-point iteration schemes and their convergence conditions.", "tags": ["MATLAB", "HW 4"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Fixed-Point-Iteration-Matlab-Homework-4-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Newton's Method & Extensions", "desc": "Newton–Raphson and its variants for nonlinear equations.", "tags": ["MATLAB", "HW 5"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Newton-s-Method-Its-Extensions-Matlab-Homework-5-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Accelerating Convergence", "desc": "Error analysis with Aitken's and Richardson acceleration.", "tags": ["MATLAB", "HW 6"], "langs": ["MATLAB"], "url": "https://joliage.github.io/Math-452-Error-Analysis-Accelerating-Convergence-Matlab-Homework-6-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Cubic Splines & Parametric Curves", "desc": "Smooth cubic-spline interpolants and parametric curve fitting.", "tags": ["MATLAB", "HW 9"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Cubic-Splines-Parametric-Curves-Matlab-Homework-9-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Numerical Methods — Midterm", "desc": "Midterm review of root-finding, iteration, and error analysis.", "tags": ["MATLAB", "Midterm"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Numerical-Methods-Matlab-Midterm-Presentation/"}, {"cat": "num", "course": "MATH 452", "title": "Interpolation to Integration — Final", "desc": "Final-exam coverage of interpolation, differentiation, and integration.", "tags": ["MATLAB", "Final"], "langs": ["MATLAB"], "url": "https://joliage.github.io/MATH-452-Interpolation-to-Integration-Matlab-Final-Exam-Presentation/"}, {"cat": "misc", "course": "NLP", "title": "Text-to-Speech in Mooré", "desc": "Text-to-speech software for the Mooré language.", "tags": ["NLP", "Speech"], "langs": ["Python"], "url": "https://joliage.github.io/Text-to-Speech-Software-in-Moore-Language-Presentation/"}];
@@ -301,6 +440,13 @@ const ICONS = {
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
 };
+const HEART_SVG = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 21C5 14 2 10 2 6.5 2 3.5 4.5 2 7 2c2 0 4 1.2 5 3 1-1.8 3-3 5-3 2.5 0 5 1.5 5 4.5 0 3.5-3 7.5-10 14.5Z"/></svg>';
+const BOW_SVG = '<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M52 48 C40 66 32 78 20 86 C27 70 34 57 45 44Z" fill="#C4577E"/><path d="M68 48 C80 66 88 78 100 86 C93 70 86 57 75 44Z" fill="#C4577E"/><path d="M57 36 C36 8 6 14 10 36 C13 55 42 55 57 42Z" fill="#E5799F"/><path d="M63 36 C84 8 114 14 110 36 C107 55 78 55 63 42Z" fill="#E5799F"/><rect x="49" y="30" width="22" height="19" rx="7" fill="#C4577E"/><rect x="52.5" y="33" width="15" height="13" rx="5" fill="#E5799F"/></svg>';
+const HEART_COLORS = ['#F2A9C3','#BFD9F2','#F3D6A0','#EC93B4','#E8C1D3'];
+const TRAIL_COLORS = ['#EC93B4','#9CC4E8','#E7C284'];
+
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
 const $ = function(id){ return document.getElementById(id); };
 function el(tag, cls, txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
@@ -318,29 +464,42 @@ function renderHero(){
   $('blurb').textContent = COPY.blurb;
 
   var links = $('heroLinks');
-  function addLink(href, label, icon){
-    var a = el('a','hlink'); a.href = href; a.target='_blank'; a.rel='noopener noreferrer';
+  function addLink(href, label, icon, primary){
+    var a = el('a', primary ? 'hlink primary' : 'hlink'); a.href = href; a.target='_blank'; a.rel='noopener noreferrer';
     var ic = el('span'); ic.innerHTML = icon; a.appendChild(ic);
     a.appendChild(el('span', null, label));
     links.appendChild(a);
   }
-  if(CONFIG.github)  addLink(CONFIG.github, "GitHub", ICONS.github);
-  if(CONFIG.email)   addLink("mailto:"+CONFIG.email, "Email", ICONS.mail);
-  if(CONFIG.linkedin)addLink(CONFIG.linkedin, "LinkedIn", ICONS.linkedin);
+  if(CONFIG.github)  addLink(CONFIG.github, "GitHub", ICONS.github, true);
+  if(CONFIG.email)   addLink("mailto:"+CONFIG.email, "Email", ICONS.mail, false);
+  if(CONFIG.linkedin)addLink(CONFIG.linkedin, "LinkedIn", ICONS.linkedin, false);
 
-  var spec = $('spec');
-  function specItem(num, label){ var s=el('span'); s.appendChild(el('b',null,num)); s.appendChild(document.createTextNode(" "+label)); return s; }
-  function sep(){ return el('span','sep','/'); }
-  spec.appendChild(specItem(String(PROJECTS.length), "Presentations"));
-  spec.appendChild(sep());
-  spec.appendChild(specItem(String(CAT_ORDER.length), "Fields"));
-  spec.appendChild(sep());
-  spec.appendChild(specItem(String(LANG_ORDER.length), "Languages"));
+  var sp = el('button','hlink surprise'); sp.type='button';
+  sp.appendChild(el('span','hh','\u2665'));
+  sp.appendChild(el('span', null, 'Surprise me'));
+  sp.setAttribute('aria-label','Open a random presentation');
+  sp.addEventListener('click', function(){
+    var p = PROJECTS[(Math.random()*PROJECTS.length)|0];
+    window.open(p.url, '_blank', 'noopener');
+  });
+  links.appendChild(sp);
 
-  // brand + footer
+  var stats = $('stats');
+  var items = [[PROJECTS.length,'Presentations'],[CAT_ORDER.length,'Fields'],[LANG_ORDER.length,'Languages']];
+  items.forEach(function(s, idx){
+    var d = el('div','locket');
+    var ring = el('div','ring');
+    var n = el('span','num','0'); n.setAttribute('data-target', String(s[0]));
+    ring.appendChild(n);
+    d.appendChild(ring);
+    d.appendChild(el('span','lab', s[1]));
+    stats.appendChild(d);
+    if(idx < items.length-1) stats.appendChild(el('span','lsep','\u2665'));
+  });
+
   var brand = $('brand');
   brand.appendChild(el('span', null, CONFIG.handle));
-  brand.appendChild(el('span','slash','/'));
+  brand.appendChild(el('span','hch','\u2665'));
   brand.appendChild(el('span','dim','portfolio'));
 
   $('searchIcon').innerHTML = ICONS.search;
@@ -348,6 +507,24 @@ function renderHero(){
   $('footName').textContent = CONFIG.name;
   $('footHandle').textContent = CONFIG.handle;
   if(CONFIG.github) $('footGh').href = CONFIG.github; else $('footGh').style.display='none';
+}
+
+/* ---- animated counters ---- */
+function initCounters(){
+  var nums = document.querySelectorAll('.locket .num');
+  nums.forEach(function(n){
+    var target = parseInt(n.getAttribute('data-target'), 10) || 0;
+    if(REDUCED){ n.textContent = String(target); return; }
+    var t0 = null, dur = 950;
+    function step(ts){
+      if(t0===null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      n.textContent = String(Math.round(target * eased));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
 }
 
 /* ---- state ---- */
@@ -420,7 +597,8 @@ function buildCards(){
     a.dataset.text = (p.course+' '+p.title+' '+p.desc+' '+p.tags.join(' ')+' '+p.langs.join(' ')+' '+catLabel).toLowerCase();
     a.setAttribute('aria-label', 'Open ' + p.title + ' (' + p.course + ') presentation in a new tab');
 
-    a.appendChild(el('span','card-tab'));
+    a.appendChild(el('span','card-trim'));
+    var bow = el('span','cbow'); bow.innerHTML = BOW_SVG; a.appendChild(bow);
 
     var head = el('div','chead');
     head.appendChild(el('span','course', p.course));
@@ -478,31 +656,122 @@ function apply(){
   }
 }
 
-/* ---- reveal animation ---- */
-function reveal(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ cardEls.forEach(function(c){ c.classList.add('in'); }); return; }
-  cardEls.forEach(function(c,i){ c.style.transitionDelay = (Math.min(i,28)*16) + 'ms'; });
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+/* ---- scroll reveal ---- */
+function initReveal(){
+  if(REDUCED || !('IntersectionObserver' in window)){
     cardEls.forEach(function(c){ c.classList.add('in'); });
-  });});
-  setTimeout(function(){ cardEls.forEach(function(c){ c.style.transitionDelay=''; }); }, 1100);
+    return;
+  }
+  var n = 0;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      var c = entry.target;
+      c.style.transitionDelay = ((n % 5) * 55) + 'ms';
+      n++;
+      c.classList.add('in');
+      setTimeout(function(){ c.style.transitionDelay=''; }, 900);
+      io.unobserve(c);
+    });
+  }, {threshold: .08, rootMargin: '0px 0px -4% 0px'});
+  cardEls.forEach(function(c){ io.observe(c); });
+  setTimeout(function(){
+    cardEls.forEach(function(c){
+      if(!c.classList.contains('in') && !c.classList.contains('is-hidden')){
+        var r = c.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0) c.classList.add('in');
+      }
+    });
+  }, 1600);
+}
+
+/* ---- floating hearts in hero ---- */
+function initHearts(){
+  if(REDUCED) return;
+  var layer = $('hearts');
+  var hero = document.querySelector('.hero');
+  function setH(){ layer.style.setProperty('--fh', (hero.offsetHeight + 70) + 'px'); }
+  setH();
+  window.addEventListener('resize', setH, {passive:true});
+  for(var i=0;i<10;i++){
+    var h = el('span','fheart');
+    h.innerHTML = HEART_SVG;
+    h.style.setProperty('--x', (3 + Math.random()*93) + '%');
+    h.style.setProperty('--s', (11 + Math.random()*11) + 'px');
+    var dur = 10 + Math.random()*9;
+    h.style.setProperty('--dur', dur.toFixed(1) + 's');
+    h.style.setProperty('--delay', (-Math.random()*dur).toFixed(1) + 's');
+    h.style.setProperty('--sw', ((Math.random()*120 - 60)|0) + 'px');
+    h.style.setProperty('--hc', HEART_COLORS[(Math.random()*HEART_COLORS.length)|0]);
+    layer.appendChild(h);
+  }
+}
+
+/* ---- heart cursor trail ---- */
+function initTrail(){
+  if(REDUCED || !FINE) return;
+  var last = 0, live = 0;
+  document.addEventListener('mousemove', function(e){
+    var now = performance.now();
+    if(now - last < 55 || live > 22) return;
+    last = now; live++;
+    var s = el('span','trail');
+    s.innerHTML = HEART_SVG;
+    var size = 8 + Math.random()*7;
+    s.style.width = size + 'px'; s.style.height = size + 'px';
+    s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+    s.style.color = TRAIL_COLORS[(Math.random()*TRAIL_COLORS.length)|0];
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); live--; }, 730);
+  }, {passive:true});
+}
+
+/* ---- heart burst (theme toggle) ---- */
+function burst(x, y){
+  if(REDUCED) return;
+  for(var i=0;i<10;i++){
+    var b = el('span','burstp');
+    b.innerHTML = HEART_SVG;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    var ang = Math.random()*Math.PI*2, dist = 40 + Math.random()*52;
+    b.style.setProperty('--bx', (Math.cos(ang)*dist).toFixed(0) + 'px');
+    b.style.setProperty('--by', (Math.sin(ang)*dist).toFixed(0) + 'px');
+    b.style.color = HEART_COLORS[(Math.random()*HEART_COLORS.length)|0];
+    document.body.appendChild(b);
+    (function(bb){ setTimeout(function(){ bb.remove(); }, 840); })(b);
+  }
 }
 
 /* ---- theme ---- */
 function setTheme(t){
   document.documentElement.setAttribute('data-theme', t);
   var btn = $('themeBtn');
-  btn.innerHTML = (t==='light') ? ICONS.moon : ICONS.sun;
-  btn.setAttribute('aria-label', t==='light' ? 'Switch to dark theme' : 'Switch to light theme');
+  btn.innerHTML = (t==='velvet') ? ICONS.sun : ICONS.moon;
+  btn.setAttribute('aria-label', t==='velvet' ? 'Switch to cream theme' : 'Switch to velvet theme');
   try{ localStorage.setItem('portfolio-theme', t); }catch(e){}
 }
 function initTheme(){
   var saved=null; try{ saved=localStorage.getItem('portfolio-theme'); }catch(e){}
-  var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  setTheme(saved || (prefersLight ? 'light' : 'dark'));
+  if(saved==='dusk' || saved==='dark') saved='velvet';
+  if(saved==='light' || saved==='cream') saved=null;
+  if(saved!=='velvet') saved=null;
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (prefersDark ? 'velvet' : 'cream'));
   $('themeBtn').addEventListener('click', function(){
-    setTheme(document.documentElement.getAttribute('data-theme')==='light' ? 'dark' : 'light');
+    setTheme(document.documentElement.getAttribute('data-theme')==='velvet' ? 'cream' : 'velvet');
+    var r = this.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2);
+  });
+}
+
+/* ---- back to top ---- */
+function initToTop(){
+  var btn = $('toTop');
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  btn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: REDUCED ? 'auto' : 'smooth'});
   });
 }
 
@@ -513,7 +782,11 @@ buildLangChips();
 buildCards();
 initTheme();
 apply();
-reveal();
+initReveal();
+initCounters();
+initHearts();
+initTrail();
+initToTop();
 
 $('search').addEventListener('input', function(e){ query = e.target.value.trim().toLowerCase(); apply(); });
 function doReset(){ query=''; $('search').value=''; setCat('all'); setLang('all'); }
